@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+spaghetti_3d/
+spaghetti_3d_probe/
+dist/usdz_stage/
+tools/blender-*/
+tools/*.zip

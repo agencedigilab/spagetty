@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spagetty AR</title>
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-top: #f6e6c8;
+      --bg-bottom: #d95a2f;
+      --panel: rgba(255, 249, 239, 0.88);
+      --ink: #3a190f;
+      --accent: #2f7f39;
+      --cta: #c84e2f;
+      --cta-hover: #ae3f24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.65), transparent 36%),
+        linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .panel {
+      align-self: center;
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 22px 60px rgba(69, 18, 7, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.95;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(47, 127, 57, 0.12);
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    model-viewer {
+      width: 100%;
+      min-height: 72vh;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.95), rgba(249, 228, 200, 0.65)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 248, 236, 0.9));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 18px 40px rgba(69, 18, 7, 0.16);
+      overflow: hidden;
+    }
+
+    button[slot="ar-button"] {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font: inherit;
+      font-size: 1rem;
+      color: #fff8f2;
+      background: var(--cta);
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(133, 34, 10, 0.28);
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    button[slot="ar-button"]:hover {
+      background: var(--cta-hover);
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.92rem;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      model-viewer {
+        min-height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <div class="tag">Tabletop AR Demo</div>
+      <h1>Spaghetti<br>Bolognese</h1>
+      <p>
+        Scan, tap, and drop the pasta on a real table with Quick Look on iPhone
+        or Scene Viewer / WebXR on Android.
+      </p>
+      <p>
+        After you run the pipeline, this page automatically picks up
+        <code>dist/spaghetti_final.glb</code> and <code>dist/spaghetti_final.usdz</code>.
+      </p>
+      <p class="hint">
+        Tip: keep the model files in <code>dist/</code> when deploying to GitHub Pages or Vercel.
+      </p>
+    </section>
+
+    <model-viewer
+      src="./dist/spaghetti_final.glb"
+      ios-src="./dist/spaghetti_final.usdz"
+      alt="Spaghetti bolognese with basil"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      camera-controls
+      auto-rotate
+      exposure="1.08"
+      shadow-intensity="1.2"
+      interaction-prompt="auto">
+      <button slot="ar-button">View on your table</button>
+    </model-viewer>
+  </main>
+</body>
+</html>
